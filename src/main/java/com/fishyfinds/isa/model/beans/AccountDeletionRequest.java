@@ -6,7 +6,7 @@ import lombok.Getter;
 import lombok.Setter;
 import org.hibernate.annotations.GenericGenerator;
 
-import javax.persistence.*;
+import jakarta.persistence.*;
 
 @Entity
 @Getter
@@ -19,7 +19,7 @@ public class AccountDeletionRequest {
     @GeneratedValue(strategy = GenerationType.AUTO, generator = "seq")
     private Long id;
 
-    @OneToOne
+    @ManyToOne
     @JoinColumn(name="users", referencedColumnName = "id")
     private User user;
 

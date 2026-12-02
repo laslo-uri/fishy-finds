@@ -5,7 +5,7 @@ import com.fishyfinds.isa.model.beans.users.User;
 import lombok.Getter;
 import lombok.Setter;
 
-import javax.persistence.*;
+import jakarta.persistence.*;
 
 
 @Entity
@@ -21,7 +21,7 @@ public class Customer extends User {
     @Column(name="earnedPoints")
     private int earnedPoints;
 
-    @OneToOne
+    @ManyToOne
     @JoinColumn(name="loyaltyProgram", referencedColumnName = "id")
     private LoyaltyProgram loyaltyProgram;
 

@@ -5,7 +5,7 @@ import com.fishyfinds.isa.model.enums.OfferType;
 import lombok.Getter;
 import lombok.Setter;
 
-import javax.persistence.*;
+import jakarta.persistence.*;
 
 @Entity
 @Getter
@@ -17,7 +17,7 @@ public class Price {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private int id;
 
-	@OneToOne
+	@ManyToOne
 	@JoinColumn(name="offer", referencedColumnName = "id")
 	private Offer offer;
 

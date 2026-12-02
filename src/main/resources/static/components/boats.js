@@ -91,7 +91,7 @@ Vue.component('boats', {
 				<p v-if="!boats.length" class="ff-empty">No boats found.</p>
 			</div>
 
-			<div v-show="showPage === 1 && boatToShow.offer">
+			<div v-if="boatToShow.offer" v-show="showPage === 1">
 				<div class="ff-detail">
 					<div class="ff-detail__toolbar">
 						<button class="ff-btn ff-btn--ink" type="button" @click="showPage = 0">Back</button>
@@ -133,7 +133,7 @@ Vue.component('boats', {
 				</div>
 			</div>
 
-			<div v-show="showPage === 3 && boatToShow.offer">
+			<div v-if="boatToShow.offer" v-show="showPage === 3">
 				<div class="ff-detail">
 					<button class="ff-btn ff-btn--ink" type="button" @click="showPage = 1">Back</button>
 					<h3 class="ff-detail__title">Gallery</h3>

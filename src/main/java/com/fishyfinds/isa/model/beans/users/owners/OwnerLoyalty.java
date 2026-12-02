@@ -3,7 +3,7 @@ package com.fishyfinds.isa.model.beans.users.owners;
 import lombok.Getter;
 import lombok.Setter;
 
-import javax.persistence.*;
+import jakarta.persistence.*;
 
 @Entity
 @Getter

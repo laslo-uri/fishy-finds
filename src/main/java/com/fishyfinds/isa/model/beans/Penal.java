@@ -5,7 +5,7 @@ import lombok.Getter;
 import lombok.Setter;
 import org.hibernate.annotations.GenericGenerator;
 
-import javax.persistence.*;
+import jakarta.persistence.*;
 
 @Entity
 @Getter
@@ -17,7 +17,7 @@ public class Penal {
     @GenericGenerator(name = "seq", strategy="increment")
     @GeneratedValue(strategy = GenerationType.AUTO, generator = "seq")
     private Long id;
-    @OneToOne
+    @ManyToOne
     @JoinColumn(name="customer", referencedColumnName = "id")
     private Customer customer;
     @Column(name="number")

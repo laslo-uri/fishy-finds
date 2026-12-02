@@ -5,7 +5,7 @@ import com.fishyfinds.isa.model.beans.users.customers.Customer;
 import lombok.Getter;
 import lombok.Setter;
 
-import javax.persistence.*;
+import jakarta.persistence.*;
 
 @Entity
 @Getter
@@ -17,10 +17,10 @@ public class Subscriber {
     @Column(name = "id", nullable = false)
     private Long id;
 
-    @OneToOne
+    @ManyToOne
     @JoinColumn(name="following", referencedColumnName = "id")
     private Offer following;
-    @OneToOne
+    @ManyToOne
     @JoinColumn(name="follower", referencedColumnName = "id")
     private Customer follower;
 

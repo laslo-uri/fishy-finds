@@ -148,8 +148,8 @@ public class VisitReportService {
         if (value == null) {
             return false;
         }
-        if (value instanceof Boolean) {
-            return (Boolean) value;
+        if (value instanceof Boolean boolean1) {
+            return boolean1;
         }
         return Boolean.parseBoolean(value.toString());
     }

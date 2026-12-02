@@ -8,7 +8,7 @@ import lombok.Getter;
 import lombok.Setter;
 import org.hibernate.annotations.GenericGenerator;
 
-import javax.persistence.*;
+import jakarta.persistence.*;
 import java.time.LocalDateTime;
 
 @Entity
@@ -58,11 +58,11 @@ public class CancelledReservation {
     @Column(name="cancelledReservation")
     private Long cancelledReservationId;
 
-    @OneToOne
+    @ManyToOne
     @JoinColumn(name="customer", referencedColumnName = "id")
     private Customer customer;
 
-    @OneToOne
+    @ManyToOne
     @JoinColumn(name="offer", referencedColumnName = "id")
     private Offer offer;
 

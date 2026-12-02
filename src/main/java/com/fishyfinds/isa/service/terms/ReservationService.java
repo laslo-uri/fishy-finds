@@ -19,7 +19,6 @@ import com.fishyfinds.isa.repository.terms.TermRepository;
 import com.fishyfinds.isa.repository.users.CustomerRepository;
 import com.fishyfinds.isa.service.MailService;
 import com.fishyfinds.isa.service.PenalService;
-import org.apache.tomcat.jni.Local;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Isolation;

@@ -4,7 +4,7 @@ import com.fishyfinds.isa.model.beans.offers.Offer;
 import lombok.Getter;
 import lombok.Setter;
 
-import javax.persistence.*;
+import jakarta.persistence.*;
 
 @Entity
 @Getter
@@ -13,7 +13,7 @@ import javax.persistence.*;
 @PrimaryKeyJoinColumn(name = "id")
 public class Boat extends Offer {
 
-	@OneToOne
+	@ManyToOne
 	@JoinColumn(name = "engine", referencedColumnName = "id")
 	private Engine engine;
 

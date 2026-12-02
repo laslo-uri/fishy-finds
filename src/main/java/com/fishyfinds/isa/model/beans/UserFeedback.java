@@ -9,7 +9,7 @@ import lombok.Getter;
 import lombok.Setter;
 import org.hibernate.annotations.GenericGenerator;
 
-import javax.persistence.*;
+import jakarta.persistence.*;
 
 @Entity
 @Getter
@@ -29,7 +29,7 @@ public class UserFeedback {
     @Column(name = "contentForOffer")
     private String contentForOffer;
 
-    @OneToOne
+    @ManyToOne
     @JoinColumn(name="reservation", referencedColumnName = "id")
     private Reservation reservation;
 

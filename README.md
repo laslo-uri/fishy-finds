@@ -20,9 +20,9 @@ More captures: [`docs/screenshots/`](docs/screenshots/).
 
 ## Stack
 
-- Java 11 (runs on JDK 17+), Spring Boot 2.5.7, Spring Data JPA, Spring Security (JWT)
+- Java 17, Spring Boot 4.2, Spring Data JPA (Hibernate 7), Spring Security 7 (JWT)
 - PostgreSQL (`fishyfinds_db`)
-- Vue 2 + Vue Router (history mode) + Axios, served from `src/main/resources/static`
+- Vue 2.7 + Vue Router 3.6 (history mode) + Axios 1.x, Bootstrap 5.3, jQuery 3.8, served from `src/main/resources/static`
 - OpenLayers, Chart.js, SweetAlert2
 
 ## Roles
@@ -42,7 +42,7 @@ Spec coverage (§3.1–3.29), concurrency notes, and the scalability write-up ar
 
 ## Run locally
 
-Needs JDK 11+, Maven Wrapper, and PostgreSQL.
+Needs JDK 17+, Maven Wrapper, and PostgreSQL.
 
 ```sql
 CREATE DATABASE fishyfinds_db;

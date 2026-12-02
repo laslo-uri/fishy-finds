@@ -3,13 +3,15 @@ package com.fishyfinds.isa.model.beans.users;
 import net.minidev.json.annotate.JsonIgnore;
 import org.springframework.security.core.GrantedAuthority;
 
-import javax.persistence.*;
+import jakarta.persistence.*;
+
+import java.io.Serial;
 
 @Entity
 @Table(name="AUTHORITY")
 public class Authority implements GrantedAuthority {
 
-    private static final long serialVersionUID = 1L;
+    @Serial private static final long serialVersionUID = 1L;
 
     @Id
     @Column(name="id")

@@ -6,7 +6,7 @@ import com.fishyfinds.isa.model.enums.ComplaintStatus;
 import lombok.Getter;
 import lombok.Setter;
 
-import javax.persistence.*;
+import jakarta.persistence.*;
 
 @Entity
 @Getter

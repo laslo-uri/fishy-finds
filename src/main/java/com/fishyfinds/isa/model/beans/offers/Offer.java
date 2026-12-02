@@ -7,7 +7,7 @@ import lombok.Getter;
 import lombok.Setter;
 import org.hibernate.annotations.GenericGenerator;
 
-import javax.persistence.*;
+import jakarta.persistence.*;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -30,11 +30,11 @@ public class Offer {
     @Column(name = "offerName", nullable = false)
     protected String offerName;
 
-    @OneToOne
+    @ManyToOne
     @JoinColumn(name="users", referencedColumnName = "id")
     protected User user;
 
-    @OneToOne
+    @ManyToOne
     @JoinColumn(name="location", referencedColumnName = "id")
     protected Location location;
 

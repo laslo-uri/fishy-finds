@@ -1,16 +1,20 @@
 package com.fishyfinds.isa.security;
 
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+import javax.crypto.SecretKey;
+import io.jsonwebtoken.security.Keys;
 import com.fishyfinds.isa.model.beans.users.User;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
-import io.jsonwebtoken.SignatureAlgorithm;
 import org.json.JSONException;
 import org.json.JSONObject;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Component;
 
-import javax.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletRequest;
 import java.util.Date;
 
 @Component
@@ -38,19 +42,17 @@ public class TokenUtils {
         private static final String AUDIENCE_MOBILE = "mobile";
         private static final String AUDIENCE_TABLET = "tablet";
 
-        // Algoritam za potpisivanje JWT
-        private SignatureAlgorithm SIGNATURE_ALGORITHM = SignatureAlgorithm.HS512;
 
         // Funkcija za generisanje JWT token
         public String generateToken(String username) {
             return Jwts.builder()
-                    .setIssuer(APP_NAME)
-                    .setSubject(username)
-                    .setAudience(generateAudience())
-                    .setIssuedAt(new Date())
-                    .setExpiration(generateExpirationDate())
+                    .issuer(APP_NAME)
+                    .subject(username)
+                    .audience().add(generateAudience()).and()
+                    .issuedAt(new Date())
+                    .expiration(generateExpirationDate())
                     // .claim("key", value) //moguce je postavljanje proizvoljnih podataka u telo JWT tokena
-                    .signWith(SIGNATURE_ALGORITHM, SECRET).compact();
+                    .signWith(signingKey(), Jwts.SIG.HS512).compact();
         }
 
         private String generateAudience() {
@@ -76,11 +78,11 @@ public class TokenUtils {
             String refreshedToken;
             try {
                 final Claims claims = this.getAllClaimsFromToken(token);
-                claims.setIssuedAt(new Date());
                 refreshedToken = Jwts.builder()
-                        .setClaims(claims)
-                        .setExpiration(generateExpirationDate())
-                        .signWith(SIGNATURE_ALGORITHM, SECRET).compact();
+                        .claims(claims)
+                        .issuedAt(new Date())
+                        .expiration(generateExpirationDate())
+                        .signWith(signingKey(), Jwts.SIG.HS512).compact();
             } catch (Exception e) {
                 refreshedToken = null;
             }
@@ -130,7 +132,7 @@ public class TokenUtils {
             String audience;
             try {
                 final Claims claims = this.getAllClaimsFromToken(token);
-                audience = claims.getAudience();
+                audience = claims.getAudience() == null ? null : String.join(",", claims.getAudience());
             } catch (Exception e) {
                 audience = null;
             }
@@ -193,12 +195,21 @@ public class TokenUtils {
             Claims claims;
             try {
                 claims = Jwts.parser()
-                        .setSigningKey(SECRET)
-                        .parseClaimsJws(token)
-                        .getBody();
+                        .verifyWith(signingKey())
+                        .build()
+                        .parseSignedClaims(token)
+                        .getPayload();
             } catch (Exception e) {
                 claims = null;
             }
             return claims;
         }
+	// jjwt 0.12 requires an HMAC key of at least 512 bits for HS512, so the key is derived from SECRET with SHA-512.
+	private SecretKey signingKey() {
+		try {
+			return Keys.hmacShaKeyFor(MessageDigest.getInstance("SHA-512").digest(SECRET.getBytes(StandardCharsets.UTF_8)));
+		} catch (NoSuchAlgorithmException e) {
+			throw new IllegalStateException(e);
+		}
+	}
 }

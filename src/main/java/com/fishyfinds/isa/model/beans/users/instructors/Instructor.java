@@ -7,7 +7,7 @@ import com.fishyfinds.isa.model.enums.RegistrationStatus;
 import lombok.Getter;
 import lombok.Setter;
 
-import javax.persistence.*;
+import jakarta.persistence.*;
 import java.util.Set;
 
 @Entity
@@ -21,7 +21,7 @@ public class Instructor extends User {
 	//@JoinColumn(name="courses", referencedColumnName = "id", nullable = true)
 	private Set<Course> courses;*/
 
-	@OneToOne
+	@ManyToOne
 	@JoinColumn(name="loyaltyProgram", referencedColumnName = "id")
 	private LoyaltyProgram loyaltyProgram;
 
